@@ -1,0 +1,80 @@
+/* The new loft extends the workstation on all sides. Match its painted
+   903 × 508 desk area at (380,195) to the interactive 1672 × 941 scene. */
+.paintings{display:contents}
+#surround{
+ position:absolute;inset:0;overflow:hidden;pointer-events:none;
+ display:grid;grid-template:100% / 100%;place-items:center;
+}
+.desktop-frame{--world-h:calc(var(--world-w) * 941 / 1672)}
+.loft{
+ grid-area:1/1;position:relative;
+ width:max(100vw,var(--world-w));height:max(100dvh,var(--world-h));
+ /* On very tall or wide screens extend only the outer walls, rafters
+    and floor. The centre and the objects you can click stay in proportion. */
+ border-image-slice:160 330 fill;
+ border-image-width:calc(50% - var(--world-h) * 310.5 / 941) calc(50% - var(--world-w) * 506 / 1672);
+}
+.evening{border-image-source:url("../assets/art/room-evening.webp");filter:brightness(.91) saturate(.86)}
+.daylight{opacity:0}
+#pan:has([data-light=sun]) .daylight{border-image-source:url("../assets/art/room-surround.webp");opacity:1}
+#pan:has([data-light=snow]) .evening{filter:saturate(.65)}
+#pan:has([data-light=night]) .evening{filter:brightness(.73) saturate(.83)}
+@media(prefers-reduced-motion:no-preference){.loft{transition:opacity .65s ease-in-out,filter .65s ease-in-out}}
+.desktop-frame #room{
+ width:calc(var(--world-w) * .54);max-height:none;container-type:inline-size;
+ /* The waking puppy’s tail reaches 4.4% beyond the old right edge. */
+ overflow:visible;
+ left:calc(var(--world-w) * -.002727);top:calc(var(--world-h) * -.022788);
+}
+.desktop-frame .paintings{
+ display:block;position:absolute;inset:0;pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent,#000 5%,#000 94%,transparent),
+            linear-gradient(180deg,transparent,#000 10%,#000 91%,transparent),
+            radial-gradient(ellipse 19% 29% at 100% 5%,transparent 84%,#000);
+ mask-composite:intersect;
+}
+.desktop-frame .shade{background:linear-gradient(180deg,#090813b0,transparent 20%,transparent 80%,#09091688)}
+.desktop-frame header{white-space:nowrap;top:clamp(10px,3dvh,38px);left:3%;right:3%}
+.desktop-frame #kumo .bot{width:clamp(68px,5.5vw,94px)}
+@media(max-width:1300px){
+ .desktop-frame .brand{gap:9px}
+ .desktop-frame .brandArt{width:39px;height:41px}
+ .desktop-frame .controls{gap:7px}
+ .desktop-frame .controls>:is(button,a){padding-inline:12px;font-size:13px}
+ .desktop-frame #sound span{display:none}
+ .desktop-frame #sound{width:44px;padding:0}
+}
+@media(max-width:1024px){.desktop-frame #climate span{display:none}}
+.desktop-frame #line p:first-child{padding-right:24px}
+.desktop-frame #reaction{position:fixed}
+.desktop-frame ~ dialog{max-width:801px;max-height:min(875px,93dvh)}
+.desktop-frame .tag{font-size:clamp(13px,1.15cqw,17px);padding:clamp(7px,.8cqw,10px) clamp(10px,1.12cqw,15px);gap:6px}
+@container (max-width:700px){
+ .desktop-frame .tag{padding:7px 8px;font-size:12px;gap:4px;border-radius:10px}
+ .desktop-frame .journey{left:4%}
+ .desktop-frame .cabinet{right:4.5%}
+ .desktop-frame .bag{left:3%}
+}
+@container (max-width:760px){
+ .desktop-frame .cloud{--p:76%}
+ .desktop-frame .bag{--p:36%}
+}
+@container (max-width:620px){
+ .desktop-frame .journey .tag,.desktop-frame .bag .tag{left:56%}
+ .desktop-frame .cabinet .tag{left:40%}
+}
+@container (max-width:535px){
+ .desktop-frame .tag{font-size:12px;padding:6px;gap:3px}
+ .desktop-frame .journey .tag,.desktop-frame .bag .tag{left:60%}
+ .desktop-frame .cabinet .tag{left:36%}
+}
+@media(max-height:850px){
+ .desktop-frame #host{bottom:max(8px,2dvh);gap:11px}
+ .desktop-frame #kumo .bot{width:59px}
+ .desktop-frame #speech{width:390px;font-size:13px;padding:10px 12px}
+ .desktop-frame #answers{margin-top:7px}
+ .desktop-frame #answers button{font-size:12px;min-height:34px;padding:6px 9px}
+}
+@media(max-height:690px){
+ .desktop-frame .shade{background:linear-gradient(180deg,#090813c0,transparent 24%,transparent 76%,#09091699)}
+}
